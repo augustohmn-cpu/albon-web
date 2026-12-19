@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-brand: var(--brand);
+    --color-brand-text: var(--brand-text);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * ALBON theme: dark by default (Railway-like deep purple), light as an option.
+ * Brand violet is the only accent; status colors stay amber/blue/green/red.
+ */
+:root {
+    --viz-bar: #6a4ce2;
+    --viz-bar-muted: #a99bf2;
+    --brand: #7c3aed;
+    --brand-text: #6d28d9;
+    --brand-glow: rgb(124 58 237 / 12%);
+    --dots: rgb(22 20 31 / 7%);
+    --background: #f6f5fa;
+    --foreground: #16141f;
+    --card: #ffffff;
+    --card-foreground: #16141f;
+    --popover: #ffffff;
+    --popover-foreground: #16141f;
+    --primary: #7c3aed;
+    --primary-foreground: #ffffff;
+    --secondary: #efedf6;
+    --secondary-foreground: #16141f;
+    --muted: #efedf6;
+    --muted-foreground: #625e78;
+    --accent: #f1ecfe;
+    --accent-foreground: #4c1d95;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #e3e0ec;
+    --input: #d9d5e6;
+    --ring: #8b5cf6;
+    --chart-1: #a99bf2;
+    --chart-2: #6a4ce2;
+    --chart-3: #4c1d95;
+    --chart-4: #625e78;
+    --chart-5: #16141f;
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #16141f;
+    --sidebar-primary: #7c3aed;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f1ecfe;
+    --sidebar-accent-foreground: #4c1d95;
+    --sidebar-border: #e3e0ec;
+    --sidebar-ring: #8b5cf6;
+}
+
+.dark {
+    --viz-bar: #9887ef;
+    --viz-bar-muted: #4f3fa8;
+    --brand: #8b5cf6;
+    --brand-text: #b4a0fb;
+    --brand-glow: rgb(139 92 246 / 18%);
+    --dots: rgb(255 255 255 / 6%);
+    --background: #13111c;
+    --foreground: #ecebf3;
+    --card: #1c1a27;
+    --card-foreground: #ecebf3;
+    --popover: #211e2e;
+    --popover-foreground: #ecebf3;
+    --primary: #7c3aed;
+    --primary-foreground: #ffffff;
+    --secondary: #27243a;
+    --secondary-foreground: #ecebf3;
+    --muted: #25223a;
+    --muted-foreground: #a19db5;
+    --accent: #2b2545;
+    --accent-foreground: #e4dcff;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: rgb(255 255 255 / 8%);
+    --input: rgb(255 255 255 / 13%);
+    --ring: #8b5cf6;
+    --chart-1: #4f3fa8;
+    --chart-2: #9887ef;
+    --chart-3: #c9bffa;
+    --chart-4: #a19db5;
+    --chart-5: #ecebf3;
+    --sidebar: #100e18;
+    --sidebar-foreground: #ecebf3;
+    --sidebar-primary: #8b5cf6;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #221e33;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 7%);
+    --sidebar-ring: #8b5cf6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Railway-like dotted canvas behind the content */
+@utility bg-dots {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Soft violet glow at the top of auth screens */
+@utility bg-glow {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10rem, var(--brand-glow), transparent 70%),
+    radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
