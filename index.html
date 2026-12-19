@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#13111c" />
+    <script>
+      // Apply the saved theme before the first paint (no flash). Kept in sync with src/lib/theme.tsx
+      try {
+        if (localStorage.getItem('albon-theme') === 'light') document.documentElement.classList.remove('dark')
+      } catch (e) {}
+    </script>
+    <title>ALBON · Controle de produção</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
